@@ -1,3 +1,63 @@
+sshfs-fuse (3.7.3-1.2~deb13u1) trixie; urgency=medium
+
+  * Non-maintainer upload.
+  * Rebuild for trixie
+
+ -- Salvatore Bonaccorso <carnil@debian.org>  Tue, 02 Jun 2026 13:11:01 +0200
+
+sshfs-fuse (3.7.3-1.2) unstable; urgency=high
+
+  * Non-maintainer upload.
+  * add contain_symlinks option to prevent symlink escape attacks
+    (CVE-2026-47187) (Closes: #1138293)
+  * reject hostname option injection via bracketed mount source (CVE-2026-48711)
+    (Closes: #1138293)
+
+ -- Salvatore Bonaccorso <carnil@debian.org>  Sat, 30 May 2026 17:20:39 +0200
+
+sshfs-fuse (3.7.3-1.1) unstable; urgency=high
+
+  * Non-maintainer upload.
+  * Disabling test suite (Closes: #1028163):
+    - First, given that there's no progress on #1028163 for some time now,
+      and it's not quite clear on how to "properly" address the issue
+      of using ssh of the host during the test suite (maybe replacing
+      test with autopkg tests?), I think it's better to disable the test
+      suite for now rather than to have no sshfs at all (in bookworm).
+    - Second, in order to prevent the risk of other packages to be autoremoved
+      that depend on sshfs without having the chance of being re-introduced to
+      testing after the upcoming freeze in case nobody fixes #1028163 properly,
+      let's disable the test suite and re-enable it once it's clear how to deal
+      with it (re-enabling test should be easier to get an unblock for).
+
+ -- Daniel Baumann <daniel.baumann@progress-linux.org>  Tue, 07 Feb 2023 20:33:53 +0100
+
+sshfs-fuse (3.7.3-1) unstable; urgency=medium
+
+  * New upstream release.
+  * Standards-Version: 4.6.1.
+  * Corrected watch file.
+
+ -- Dmitry Smirnov <onlyjob@debian.org>  Mon, 05 Dec 2022 19:50:50 +1100
+
+sshfs-fuse (3.7.2-1) unstable; urgency=medium
+
+  [ Peter Wienemann ]
+  * d/watch: Update matching pattern for upstream releases
+  * Added verification of upstream release signature
+  * d/copyright: Removed Files-Excluded stanza
+  * d/rules: Clean up test/__pycache__  and test/.pytest_cache
+    (Closes: #1006499)
+
+  [ Dmitry Smirnov ]
+  * New upstream release.
+  * Set upstream metadata fields: Bug-Database, Bug-Submit.
+    Thanks, Debian Janitor <janitor@jelmer.uk>.
+  * Drop transition for old debug package migration.
+    Thanks, Debian Janitor <janitor@jelmer.uk>.
+
+ -- Dmitry Smirnov <onlyjob@debian.org>  Tue, 22 Mar 2022 15:18:52 +1100
+
 sshfs-fuse (3.7.1+repack-2) unstable; urgency=medium
 
   * Add Breaks: fuse (<< 3) to help switching from fuse to fuse3 on
