@@ -1,7 +1,7 @@
 Source: sshfs-fuse
 Section: utils
 Priority: optional
-Standards-Version: 4.5.0
+Standards-Version: 4.6.1
 Maintainer: Bartosz Fenski <fenio@debian.org>
 Uploaders: Dmitry Smirnov <onlyjob@debian.org>
 Build-Depends: debhelper-compat (= 12)
@@ -14,7 +14,6 @@ Build-Depends: debhelper-compat (= 12)
     ,python3-pytest
 # tests:
     ,fuse3
-    ,openssh-client
 Homepage: https://github.com/libfuse/sshfs
 Vcs-Browser: https://salsa.debian.org/debian/sshfs-fuse
 Vcs-Git: https://salsa.debian.org/debian/sshfs-fuse.git
